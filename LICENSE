@@ -1,0 +1,38 @@
+CSharp_Script.Raylib Attribution License
+Copyright (c) 2026 IT4 (@it4a)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, reverse engineer,
+and/or sell copies of the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following conditions:
+1. Source Retention: The above copyright notice and this permission notice
+shall be included in all copies or substantial portions of the Software's
+source code.
+2. Public Attribution: You must clearly credit IT4 (@it4a) as the original
+creator of CSharp_Script.Raylib in a location accessible to end users of your
+project or distributed application.
+• For applications with a user interface (such as games, desktop, mobile, or web
+apps), attribution must appear in an About page, credits screen, splash screen,
+or public legal/acknowledgments page.
+• For libraries, CLI tools, or source-only distributions, attribution must appear
+in the public README, documentation, or a bundled license/notices file distributed
+with the build.
+This attribution requirement applies to original, modified, and redistributed
+versions of the Software.
+An acceptable attribution format is:
+
+CSharp_Script.Raylib by IT4 (@it4a)
+
+Termination: Failure to comply with the attribution or notice conditions above
+automatically terminates your rights under this License. Your rights will be
+reinstated automatically once full compliance and proper attribution are
+restored.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
