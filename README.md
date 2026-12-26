@@ -1,2 +1,708 @@
-# CSharp_Script.Raylib
-Write clean, concise, scripting-style C# for 2D and 3D graphics, games, multimedia, and many more! :)))))
+# CSharp_Script.Raylib (a framework created by IT4.)
+
+**Write clean, concise, scripting-style C# for 2D and 3D graphics, games, and multimedia.**
+
+Raylib is a simple and powerful library for creating games, graphics, and interactive applications. However, working directly with its API can involve repetitive method calls and longer names.
+
+`CSharp_Script.Raylib` is a lightweight framework created by IT4 (@it4a) that provides a collection of convenient utility methods through one simple static class: `csRay`.
+
+Create windows, draw shapes, handle keyboard and mouse input, play audio, manage textures, work with cameras, detect collisions, and build 3D scenes using shorter, readable methods.
+
+Built on top of Raylib-cs, it keeps the flexibility of Raylib while providing a more concise C# scripting experience.
+
+## ✨ Why CSharp_Script.Raylib?
+
+- **Concise syntax:** Use shorter, readable method names for common Raylib operations.
+- **2D and 3D support:** Draw shapes, sprites, models, and 3D primitives.
+- **Input handling:** Easily check keyboard, mouse, and gamepad states.
+- **Audio support:** Load and control sound effects and music.
+- **Window management:** Control window size, position, fullscreen, and monitors.
+- **Camera utilities:** Create and manipulate 2D and 3D cameras.
+- **Collision detection:** Convenient collision checks for 2D and 3D objects.
+- **Raylib compatibility:** Uses Raylib types such as `Vector2`, `Vector3`, `Color`, `Texture2D`, and `Camera3D`.
+- **Lightweight wrappers:** Most methods directly call the underlying Raylib-cs APIs.
+
+## ⚡ Before VS After
+
+### Standard Raylib-cs
+
+```csharp
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "My Game");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+
+    Raylib.ClearBackground(Color.Black);
+
+    Raylib.DrawText(
+        "Hello, world!",
+        300,
+        200,
+        30,
+        Color.White
+    );
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+```
+
+### With CSharp_Script.Raylib
+
+```csharp
+using Raylib_cs;
+using CSharp_Script.Raylib;
+using static CSharp_Script.Raylib.csRay;
+
+newWindow(800, 450, "My Game");
+setFPS(60);
+
+while (!shouldClose)
+{
+    beginDrawing();
+
+    clearBG(black);
+
+    drawText("Hello, world!", 300, 200, 30, white);
+
+    endDrawing();
+}
+
+closeWindow();
+```
+
+Less boilerplate. Same Raylib functionality.
+
+## 📦 Installation
+
+Install `CSharp_Script.Raylib` from NuGet (automatically includes `Raylib-cs`):
+
+```bash
+dotnet add package CSharp_Script.Raylib
+```
+
+Or using the NuGet Package Manager:
+
+```powershell
+Install-Package CSharp_Script.Raylib
+```
+
+
+## 🚀 Quick Start
+
+There are two ways to use the library.
+
+### Option 1: Prefixed style
+
+Use `csRay.` before each method.
+
+```csharp
+using Raylib_cs;
+using CSharp_Script.Raylib;
+using System.Numerics;
+
+csRay.newWindow(800, 450, "My Game");
+csRay.setFPS(60);
+
+while (!csRay.shouldClose)
+{
+    csRay.beginDrawing();
+
+    csRay.clearBG(csRay.black);
+
+    csRay.drawCircle(
+        400,
+        225,
+        50,
+        csRay.blue
+    );
+
+    csRay.endDrawing();
+}
+
+csRay.closeWindow();
+```
+
+### Option 2: Scripting style
+
+Import the static class globally:
+
+```csharp
+global using static CSharp_Script.Raylib.csRay;
+```
+
+Now you can call methods directly:
+
+```csharp
+using Raylib_cs;
+
+newWindow(800, 450, "My Game");
+setFPS(60);
+
+while (!shouldClose)
+{
+    beginDrawing();
+
+    clearBG(black);
+
+    drawCircle(400, 225, 50, blue);
+
+    endDrawing();
+}
+
+closeWindow();
+```
+
+## 📚 API Reference
+
+All methods and properties below belong to the static class `CSharp_Script.Raylib.csRay`.
+
+Examples use the `csRay.` prefix, but you can omit it when using `global using static`.
+
+The library exposes Raylib-cs types directly, so you can use types from `Raylib_cs` and `System.Numerics` alongside its methods.
+
+### 📐 Types & Constructors
+
+| Method | Description |
+|---|---|
+| `csRay.vec2(x, y)` | Creates a `Vector2`. |
+| `csRay.vec3(x, y, z)` | Creates a `Vector3`. |
+| `csRay.rect(x, y, width, height)` | Creates a `Rectangle`. |
+| `csRay.camera2D(offset, target, rotation, zoom)` | Creates a `Camera2D`. |
+| `csRay.camera3D(position, target, up, fovY, projection)` | Creates a `Camera3D`. |
+
+### 🪟 Window
+
+| Method / Property | Description |
+|---|---|
+| `csRay.newWindow(width, height, title)` | Initializes a window. |
+| `csRay.closeWindow()` | Closes the window. |
+| `csRay.shouldClose` | Checks whether the window should close. |
+| `csRay.isWindowReady` | Checks whether the window is initialized. |
+| `csRay.setWindowTitle(title)` | Changes the window title. |
+| `csRay.setWindowSize(width, height)` | Changes the window size. |
+| `csRay.setWindowPos(x, y)` | Changes the window position. |
+| `csRay.setWindowOpacity(opacity)` | Changes window opacity. |
+| `csRay.setWindowIcon(image)` | Sets the window icon. |
+| `csRay.setWindowMinSize(width, height)` | Sets the minimum window size. |
+| `csRay.setWindowMaxSize(width, height)` | Sets the maximum window size. |
+| `csRay.toggleFullscreen()` | Toggles fullscreen. |
+| `csRay.toggleBorderlessFullscreen()` | Toggles borderless fullscreen. |
+| `csRay.maximizeWindow()` | Maximizes the window. |
+| `csRay.minimizeWindow()` | Minimizes the window. |
+| `csRay.restoreWindow()` | Restores the window. |
+| `csRay.setExitKey(key)` | Sets the window exit key. |
+| `csRay.setFPS(fps)` | Sets the target FPS. |
+| `csRay.isFullscreen` | Checks whether fullscreen is active. |
+| `csRay.isWindowFocused` | Checks whether the window is focused. |
+| `csRay.isWindowMinimized` | Checks whether the window is minimized. |
+| `csRay.isWindowMaximized` | Checks whether the window is maximized. |
+| `csRay.isWindowResized` | Checks whether the window was resized. |
+| `csRay.screenWidth` / `screenHeight` | Gets screen dimensions. |
+| `csRay.renderWidth` / `renderHeight` | Gets render dimensions. |
+| `csRay.windowPos` | Gets the window position. |
+| `csRay.windowScaleDPI` | Gets the DPI scale. |
+| `csRay.monitorCount` | Gets the monitor count. |
+| `csRay.currentMonitor` | Gets the current monitor index. |
+| `csRay.monitorName(monitor)` | Gets a monitor's name. |
+| `csRay.monitorNamePtr(monitor)` | Gets the monitor name pointer. |
+| `csRay.monitorPos(monitor)` | Gets monitor position. |
+| `csRay.monitorWidth(monitor)` | Gets monitor width. |
+| `csRay.monitorHeight(monitor)` | Gets monitor height. |
+| `csRay.monitorRefreshRate(monitor)` | Gets monitor refresh rate. |
+
+**Window Configuration Flags**
+
+Use `setConfigFlags()` before calling `newWindow()` to configure the window at initialization.
+
+| Method / Property | Description |
+|---|---|
+| `csRay.setConfigFlags(flags)` | Sets window configuration flags. |
+| `csRay.vSyncHint` | Enables the VSync hint. |
+| `csRay.fullscreenMode` | Starts in fullscreen mode. |
+| `csRay.windowResizable` | Allows the window to be resized. |
+| `csRay.windowUndecorated` | Creates an undecorated window. |
+| `csRay.windowHidden` | Creates a hidden window. |
+| `csRay.windowMinimized` | Starts the window minimized. |
+| `csRay.windowMaximized` | Starts the window maximized. |
+| `csRay.windowUnfocused` | Starts the window unfocused. |
+| `csRay.windowTopmost` | Keeps the window above other windows. |
+| `csRay.windowAlwaysRun` | Keeps the application running when unfocused. |
+| `csRay.windowTransparent` | Requests a transparent window. |
+| `csRay.windowHighdpi` | Enables high-DPI support. |
+| `csRay.windowMousePassthrough` | Enables mouse passthrough. |
+| `csRay.borderlessWindowedMode` | Uses borderless windowed mode. |
+| `csRay.msaa4xHint` | Requests 4x MSAA anti-aliasing. |
+| `csRay.interlacedHint` | Enables the interlaced hint. |
+
+**Example:**
+
+```csharp
+csRay.setConfigFlags(
+    csRay.vSyncHint |
+    csRay.windowResizable |
+    csRay.msaa4xHint
+);
+
+csRay.newWindow(800, 450, "Configured Window");
+```
+
+Configuration flags can be combined using the bitwise OR operator (`|`).
+
+### 🎨 Drawing & Shapes
+
+| Method | Description |
+|---|---|
+| `csRay.beginDrawing()` | Begins a drawing frame. |
+| `csRay.endDrawing()` | Ends a drawing frame. |
+| `csRay.clearBG(color)` | Clears the background. |
+| `csRay.drawPixel(x, y, color)` | Draws a pixel. |
+| `csRay.drawPixelV(position, color)` | Draws a pixel using a `Vector2`. |
+| `csRay.drawLine(x1, y1, x2, y2, color)` | Draws a line. |
+| `csRay.drawLineV(start, end, color)` | Draws a line using vectors. |
+| `csRay.drawLineEx(start, end, thickness, color)` | Draws a line with custom thickness. |
+| `csRay.drawLineBezier(start, end, thickness, color)` | Draws a Bezier line. |
+| `csRay.drawRect(x, y, width, height, color)` | Draws a rectangle. |
+| `csRay.drawRectV(position, size, color)` | Draws a rectangle using vectors. |
+| `csRay.drawRectOutline(x, y, width, height, color)` | Draws a rectangle outline. |
+| `csRay.drawRectOutlineV(position, size, color, thickness)` | Draws an outlined rectangle using vectors. |
+| `csRay.drawRoundRect(rect, roundness, segments, color)` | Draws a rounded rectangle. |
+| `csRay.drawRoundRectOutline(rect, roundness, segments, thickness, color)` | Draws a rounded rectangle outline. |
+| `csRay.drawRectGradientV(...)` | Draws a vertical gradient rectangle. |
+| `csRay.drawRectGradientH(...)` | Draws a horizontal gradient rectangle. |
+| `csRay.drawCircle(x, y, radius, color)` | Draws a circle. |
+| `csRay.drawCircleV(position, radius, color)` | Draws a circle using a vector. |
+| `csRay.drawCircleOutline(x, y, radius, color)` | Draws a circle outline. |
+| `csRay.drawCircleGradient(center, radius, inner, outer)` | Draws a gradient circle. |
+| `csRay.drawCircleSector(...)` | Draws a circle sector. |
+| `csRay.drawCircleSectorOutline(...)` | Draws a circle sector outline. |
+| `csRay.drawEllipse(center, radiusX, radiusY, color)` | Draws an ellipse. |
+| `csRay.drawEllipseOutline(center, radiusX, radiusY, color)` | Draws an ellipse outline. |
+| `csRay.drawTriangle(a, b, c, color)` | Draws a filled triangle. |
+| `csRay.drawTriangleOutline(a, b, c, color)` | Draws a triangle outline. |
+| `csRay.drawRing(...)` | Draws a ring. |
+| `csRay.drawRingOutline(...)` | Draws a ring outline. |
+| `csRay.drawPoly(center, sides, radius, rotation, color)` | Draws a polygon. |
+| `csRay.drawPolyOutline(center, sides, radius, rotation, color)` | Draws a polygon outline. |
+| `csRay.beginScissor(x, y, width, height)` | Begins scissor mode. |
+| `csRay.endScissor()` | Ends scissor mode. |
+| `csRay.beginBlend(mode)` | Begins blend mode. |
+| `csRay.endBlend()` | Ends blend mode. |
+
+### 🔤 Text & Fonts
+
+| Method | Description |
+|---|---|
+| `csRay.drawText(text, x, y, size, color)` | Draws text. |
+| `csRay.drawTextEx(font, text, position, fontSize, spacing, color)` | Draws text using a custom font. |
+| `csRay.loadFont(path)` | Loads a font from a file. |
+| `csRay.unloadFont(font)` | Unloads a font. |
+| `csRay.measureText(text, size)` | Measures text width. |
+| `csRay.measureTextEx(font, text, fontSize, spacing)` | Measures text using a custom font. |
+| `csRay.drawFPS(x, y)` | Draws the FPS counter. |
+
+### 🎮 Input
+
+**Keyboard**
+
+| Method | Description |
+|---|---|
+| `csRay.isKeyDown(key)` | Checks whether a key is held. |
+| `csRay.isKeyUp(key)` | Checks whether a key is released. |
+| `csRay.isKeyPressed(key)` | Checks whether a key was pressed. |
+| `csRay.isKeyReleased(key)` | Checks whether a key was released. |
+| `csRay.isKeyPressedRepeat(key)` | Checks for repeated key presses. |
+| `csRay.getKeyPressed()` | Gets the next pressed key code. |
+| `csRay.getCharPressed()` | Gets the next pressed character code. |
+| `csRay.keyName(key)` | Gets a key's name. |
+| `csRay.keyNamePtr(key)` | Gets a key name pointer. |
+
+**Keyboard Key Aliases**
+
+CSharp_Script.Raylib provides simplified keyboard key properties so you don't have to repeatedly write `KeyboardKey.SomeKey`.
+
+All aliases return the original `Raylib_cs.KeyboardKey` enum values and can be passed directly into keyboard input methods.
+
+| Property | Corresponding Raylib Key |
+|---|---|
+| `csRay.keyNull` | `KeyboardKey.Null` |
+| `csRay.keyBack` | `KeyboardKey.Back` |
+| `csRay.keyTab` | `KeyboardKey.Tab` |
+| `csRay.keyEnter` | `KeyboardKey.Enter` |
+| `csRay.keyEscape` | `KeyboardKey.Escape` |
+| `csRay.keySpace` | `KeyboardKey.Space` |
+| `csRay.keyUp` / `keyDown` | Arrow keys |
+| `csRay.keyLeft` / `keyRight` | Arrow keys |
+| `csRay.keyInsert` / `keyDelete` | Insert and Delete |
+| `csRay.keyBackspace` | Backspace |
+| `csRay.keyPageUp` / `keyPageDown` | Page Up and Page Down |
+| `csRay.keyHome` / `keyEnd` | Home and End |
+| `csRay.keyCapsLock` | Caps Lock |
+| `csRay.keyScrollLock` | Scroll Lock |
+| `csRay.keyNumLock` | Num Lock |
+| `csRay.keyPrintScreen` | Print Screen |
+| `csRay.keyPause` | Pause |
+| `csRay.keyF1` – `csRay.keyF12` | Function keys |
+| `csRay.keyLeftShift` / `keyRightShift` | Shift keys |
+| `csRay.keyLeftCtrl` / `keyRightCtrl` | Control keys |
+| `csRay.keyLeftAlt` / `keyRightAlt` | Alt keys |
+| `csRay.keyLeftSuper` / `keyRightSuper` | Super keys |
+| `csRay.keyMenu` | Keyboard menu |
+| `csRay.keyA` – `csRay.keyZ` | Letter keys |
+| `csRay.keyZero` – `csRay.keyNine` | Number keys |
+| `csRay.keyLeftBracket` | Left bracket |
+| `csRay.keyRightBracket` | Right bracket |
+| `csRay.keyBackslash` | Backslash |
+| `csRay.keyGrave` | Grave accent |
+| `csRay.keyApostrophe` | Apostrophe |
+| `csRay.keyComma` | Comma |
+| `csRay.keyMinus` | Minus |
+| `csRay.keyPeriod` | Period |
+| `csRay.keySlash` | Slash |
+
+**Keypad Aliases**
+
+| Property | Corresponding Raylib Key |
+|---|---|
+| `csRay.keypad0` – `csRay.keypad9` | Keypad number keys |
+| `csRay.keypadDecimal` | Keypad decimal |
+| `csRay.keypadDivide` | Keypad divide |
+| `csRay.keypadMultiply` | Keypad multiply |
+| `csRay.keypadSubtract` | Keypad subtract |
+| `csRay.keypadAdd` | Keypad add |
+| `csRay.keypadEnter` | Keypad Enter |
+| `csRay.keypadEqual` | Keypad equal |
+
+**Example:**
+
+```csharp
+if (csRay.isKeyPressed(csRay.keySpace))
+{
+    Console.WriteLine("Space pressed!");
+}
+
+if (csRay.isKeyDown(csRay.keyLeftCtrl))
+{
+    Console.WriteLine("Left Ctrl is held!");
+}
+
+if (csRay.isKeyPressed(csRay.keypadEnter))
+{
+    Console.WriteLine("Keypad Enter pressed!");
+}
+```
+
+**Mouse**
+
+| Method / Property | Description |
+|---|---|
+| `csRay.mousePos` | Gets mouse position. |
+| `csRay.mouseDelta` | Gets mouse movement since the last frame. |
+| `csRay.mouseWheel` | Gets vertical mouse wheel movement. |
+| `csRay.mouseWheelV` | Gets mouse wheel movement as a vector. |
+| `csRay.isMouseDown(button)` | Checks whether a mouse button is held. |
+| `csRay.isMouseUp(button)` | Checks whether a mouse button is released. |
+| `csRay.isMousePressed(button)` | Checks whether a mouse button was pressed. |
+| `csRay.isMouseReleased(button)` | Checks whether a mouse button was released. |
+| `csRay.isCursorOnScreen` | Checks whether the cursor is on screen. |
+| `csRay.isCursorHidden` | Checks whether the cursor is hidden. |
+| `csRay.setMousePos(x, y)` | Sets mouse position. |
+| `csRay.setMouseOffset(x, y)` | Sets mouse offset. |
+| `csRay.setMouseScale(x, y)` | Sets mouse scaling. |
+| `csRay.setMouseCursor(cursor)` | Changes the mouse cursor. |
+| `csRay.hideCursor()` | Hides the cursor. |
+| `csRay.showCursor()` | Shows the cursor. |
+| `csRay.enableCursor()` | Enables the cursor. |
+| `csRay.disableCursor()` | Disables the cursor. |
+
+**Mouse Button Aliases**
+
+CSharp_Script.Raylib provides simplified mouse button properties that return the original `Raylib_cs.MouseButton` enum values.
+
+| Property | Corresponding Raylib Button |
+|---|---|
+| `csRay.mouseLeft` | `MouseButton.Left` |
+| `csRay.mouseRight` | `MouseButton.Right` |
+| `csRay.mouseMiddle` | `MouseButton.Middle` |
+| `csRay.mouseSide` | `MouseButton.Side` |
+| `csRay.mouseExtra` | `MouseButton.Extra` |
+| `csRay.mouseForward` | `MouseButton.Forward` |
+| `csRay.mouseBack` | `MouseButton.Back` |
+
+**Example:**
+
+```csharp
+if (csRay.isMousePressed(csRay.mouseLeft))
+{
+    Console.WriteLine("Left mouse button pressed!");
+}
+
+if (csRay.isMouseDown(csRay.mouseRight))
+{
+    Console.WriteLine("Right mouse button is held!");
+}
+
+if (csRay.isMouseReleased(csRay.mouseMiddle))
+{
+    Console.WriteLine("Middle mouse button released!");
+}
+```
+
+### 🕹️ Gamepad
+
+| Method | Description |
+|---|---|
+| `csRay.gamepadAvailable(gamepad)` | Checks whether a gamepad is available. |
+| `csRay.gamepadName(gamepad)` | Gets the gamepad name. |
+| `csRay.gamepadNamePtr(gamepad)` | Gets the gamepad name pointer. |
+| `csRay.gamepadButtonDown(gamepad, button)` | Checks whether a button is held. |
+| `csRay.gamepadButtonUp(gamepad, button)` | Checks whether a button is released. |
+| `csRay.gamepadButtonPressed(gamepad, button)` | Checks whether a button was pressed. |
+| `csRay.gamepadButtonReleased(gamepad, button)` | Checks whether a button was released. |
+| `csRay.gamepadAxis(gamepad, axis)` | Gets gamepad axis movement. |
+| `csRay.gamepadAxisCount(gamepad)` | Gets the number of gamepad axes. |
+| `csRay.setGamepadVibration(gamepad, leftMotor, rightMotor, duration)` | Sets gamepad vibration. |
+
+### 🖼️ Textures & Sprites
+
+| Method | Description |
+|---|---|
+| `csRay.loadTexture(path)` | Loads a texture. |
+| `csRay.unloadTexture(texture)` | Unloads a texture. |
+| `csRay.textureWidth(texture)` | Gets texture width. |
+| `csRay.textureHeight(texture)` | Gets texture height. |
+| `csRay.drawTexture(texture, x, y, tint)` | Draws a texture. |
+| `csRay.drawTextureV(texture, position, tint)` | Draws a texture using a vector. |
+| `csRay.drawTextureEx(texture, position, rotation, scale, tint)` | Draws a transformed texture. |
+| `csRay.drawTextureRect(texture, source, position, tint)` | Draws a texture region. |
+| `csRay.drawTexturePro(...)` | Draws a texture with custom source, destination, origin, and rotation. |
+| `csRay.drawSprite(...)` | Draws a transformed sprite. |
+| `csRay.drawTextureNPatch(...)` | Draws an N-patch texture. |
+| `csRay.setTextureFilter(texture, filter)` | Sets texture filtering. |
+| `csRay.setTextureWrap(texture, wrap)` | Sets texture wrapping. |
+
+**Render textures**
+
+| Method | Description |
+|---|---|
+| `csRay.loadRenderTexture(width, height)` | Creates a render texture. |
+| `csRay.unloadRenderTexture(target)` | Unloads a render texture. |
+| `csRay.beginTextureMode(target)` | Begins rendering to a texture. |
+| `csRay.endTextureMode()` | Ends texture rendering. |
+
+### 🔊 Audio
+
+**Sound effects**
+
+| Method | Description |
+|---|---|
+| `csRay.initAudio()` | Initializes the audio device. |
+| `csRay.closeAudio()` | Closes the audio device. |
+| `csRay.isAudioReady` | Checks whether audio is initialized. |
+| `csRay.loadSound(path)` | Loads a sound. |
+| `csRay.unloadSound(sound)` | Unloads a sound. |
+| `csRay.playSound(sound)` | Plays a sound. |
+| `csRay.pauseSound(sound)` | Pauses a sound. |
+| `csRay.resumeSound(sound)` | Resumes a sound. |
+| `csRay.stopSound(sound)` | Stops a sound. |
+| `csRay.isSoundPlaying(sound)` | Checks whether a sound is playing. |
+| `csRay.setVolume(sound, volume)` | Sets sound volume. |
+| `csRay.setSoundPitch(sound, pitch)` | Changes sound pitch. |
+| `csRay.setSoundPan(sound, pan)` | Changes sound panning. |
+
+**Music streams**
+
+| Method | Description |
+|---|---|
+| `csRay.loadMusic(path)` | Loads a music stream. |
+| `csRay.unloadMusic(music)` | Unloads a music stream. |
+| `csRay.playMusic(music)` | Starts music playback. |
+| `csRay.pauseMusic(music)` | Pauses music playback. |
+| `csRay.resumeMusic(music)` | Resumes music playback. |
+| `csRay.stopMusic(music)` | Stops music playback. |
+| `csRay.updateMusic(music)` | Updates a music stream. |
+| `csRay.isMusicPlaying(music)` | Checks whether music is playing. |
+| `csRay.setVolume(music, volume)` | Sets music volume. |
+| `csRay.setMusicPitch(music, pitch)` | Changes music pitch. |
+| `csRay.setMusicPan(music, pan)` | Changes music panning. |
+| `csRay.seekMusic(music, seconds)` | Changes music playback position. |
+| `csRay.musicTimePlayed(music)` | Gets elapsed playback time. |
+| `csRay.musicTimeLength(music)` | Gets total music duration. |
+
+### 📷 Cameras
+
+**2D Camera**
+
+| Method | Description |
+|---|---|
+| `csRay.camera2D(offset, target, rotation, zoom)` | Creates a 2D camera. |
+| `csRay.setCameraTarget(ref camera, target)` | Changes camera target. |
+| `csRay.setCameraOffset(ref camera, offset)` | Changes camera offset. |
+| `csRay.setCameraZoom(ref camera, zoom)` | Changes camera zoom. |
+| `csRay.setCameraRotation(ref camera, rotation)` | Changes camera rotation. |
+| `csRay.beginCamera2D(camera)` | Begins 2D camera mode. |
+| `csRay.endCamera2D()` | Ends 2D camera mode. |
+| `csRay.screenToWorld(position, camera)` | Converts screen coordinates to world coordinates. |
+| `csRay.worldToScreen(position, camera)` | Converts world coordinates to screen coordinates. |
+
+**3D Camera**
+
+| Method | Description |
+|---|---|
+| `csRay.camera3D(position, target, up, fovY, projection)` | Creates a 3D camera. |
+| `csRay.setCameraPos(ref camera, position)` | Changes camera position. |
+| `csRay.setCameraTarget(ref camera, target)` | Changes camera target. |
+| `csRay.setCameraUp(ref camera, up)` | Changes camera up vector. |
+| `csRay.setCameraFov(ref camera, fov)` | Changes vertical field of view. |
+| `csRay.beginCamera3D(camera)` | Begins 3D camera mode. |
+| `csRay.endCamera3D()` | Ends 3D camera mode. |
+| `csRay.screenToWorldRay(position, camera)` | Creates a world-space ray from screen coordinates. |
+
+### 💥 Collision Detection & Raycasting
+
+**2D**
+
+| Method | Description |
+|---|---|
+| `csRay.collides(point, center, radius)` | Point vs. circle. |
+| `csRay.collides(point, p1, p2, p3)` | Point vs. triangle. |
+| `csRay.collides(start1, end1, start2, end2, ref collisionPoint)` | Line vs. line. |
+| `csRay.collides(center, radius, rect)` | Circle vs. rectangle. |
+| `csRay.collides(a, b)` | Rectangle vs. rectangle. |
+| `csRay.collides(point, rect)` | Point vs. rectangle. |
+| `csRay.collides(a, radiusA, b, radiusB)` | Circle vs. circle. |
+
+**3D**
+
+| Method | Description |
+|---|---|
+| `csRay.collides(a, b)` | Bounding box vs. bounding box. |
+| `csRay.collides(box, center, radius)` | Bounding box vs. sphere. |
+| `csRay.collides(centerA, radiusA, centerB, radiusB)` | Sphere vs. sphere. |
+| `csRay.rayHits(ray, box)` | Ray vs. bounding box. |
+| `csRay.rayHits(ray, center, radius)` | Ray vs. sphere. |
+| `csRay.rayHits(ray, mesh, transform)` | Ray vs. mesh. |
+
+### 🧊 3D Shapes & Drawing
+
+| Method | Description |
+|---|---|
+| `csRay.drawCube(position, size, color)` | Draws a cube. |
+| `csRay.drawCubeWires(position, size, color)` | Draws cube wireframes. |
+| `csRay.drawSphere(center, radius, color)` | Draws a sphere. |
+| `csRay.drawSphereEx(center, radius, rings, slices, color)` | Draws a configurable sphere. |
+| `csRay.drawSphereWires(center, radius, rings, slices, color)` | Draws sphere wireframes. |
+| `csRay.drawCylinder(position, radiusTop, radiusBottom, height, slices, color)` | Draws a cylinder. |
+| `csRay.drawCylinderEx(start, end, startRadius, endRadius, sides, color)` | Draws a custom cylinder between two points. |
+| `csRay.drawCylinderWires(...)` | Draws cylinder wireframes. |
+| `csRay.drawCylinderWiresEx(...)` | Draws custom cylinder wireframes. |
+| `csRay.drawPlane(center, size, color)` | Draws a plane. |
+| `csRay.drawGrid(slices, spacing)` | Draws a 3D grid. |
+| `csRay.drawLine3D(start, end, color)` | Draws a 3D line. |
+| `csRay.drawPoint3D(position, color)` | Draws a 3D point. |
+| `csRay.drawCircle3D(...)` | Draws a 3D circle. |
+| `csRay.drawCapsule(start, end, radius, slices, rings, color)` | Draws a capsule. |
+| `csRay.drawCapsuleWires(...)` | Draws capsule wireframes. |
+| `csRay.drawRay(ray, color)` | Draws a ray. |
+| `csRay.drawBillboard(camera, texture, position, scale, tint)` | Draws a camera-facing billboard. |
+| `csRay.drawBillboardRect(...)` | Draws a billboard using a texture region. |
+| `csRay.drawBounds(box, color)` | Draws a bounding box. |
+
+### 🧱 3D Models
+
+| Method | Description |
+|---|---|
+| `csRay.loadModel(path)` | Loads a 3D model. |
+| `csRay.unloadModel(model)` | Unloads a model. |
+| `csRay.drawModel(model, position, scale, tint)` | Draws a model. |
+| `csRay.drawModelEx(model, position, rotationAxis, rotationAngle, scale, tint)` | Draws a transformed model. |
+| `csRay.drawModelWires(model, position, scale, tint)` | Draws model wireframes. |
+| `csRay.modelBounds(model)` | Gets a model's bounding box. |
+
+### ⏱️ Timing
+
+| Property | Description |
+|---|---|
+| `csRay.deltaTime` | Gets frame time in seconds. |
+| `csRay.fps` | Gets the current FPS. |
+
+### 🎨 Colors
+
+The following built-in colors are available:
+
+| Property | Color |
+|---|---|
+| `csRay.black` | Black |
+| `csRay.white` | White |
+| `csRay.red` | Red |
+| `csRay.green` | Green |
+| `csRay.blue` | Blue |
+| `csRay.yellow` | Yellow |
+| `csRay.orange` | Orange |
+| `csRay.purple` | Purple |
+| `csRay.pink` | Pink |
+| `csRay.gray` | Gray |
+| `csRay.darkGray` | Dark gray |
+| `csRay.lightGray` | Light gray |
+| `csRay.brown` | Brown |
+| `csRay.gold` | Gold |
+| `csRay.transparent` | Transparent |
+
+These properties return Raylib `Color` values and can be used directly in drawing methods.
+
+## ⚠️ Notes & Behavior
+
+- CSharp_Script.Raylib is a wrapper around Raylib-cs, not a replacement for Raylib itself.
+- Most methods directly call the corresponding Raylib-cs API.
+- You must initialize a window using `newWindow()` before performing normal drawing operations.
+- Drawing commands must be placed between `beginDrawing()` and `endDrawing()`.
+- Use `beginCamera2D()` / `endCamera2D()` and `beginCamera3D()` / `endCamera3D()` when working with cameras.
+- Initialize audio using `initAudio()` before loading or playing audio.
+- Music streams should be updated regularly using `updateMusic()` during playback.
+- Loaded resources such as textures, fonts, sounds, music, render textures, and models should be unloaded when no longer needed.
+- Raylib resources generally require a valid initialized context and should be managed according to Raylib's lifetime requirements.
+- Keyboard, mouse, and gamepad input methods return the state reported by Raylib.
+- `deltaTime` returns frame time in seconds, not milliseconds.
+- `monitorNamePtr()` and `keyNamePtr()` expose native pointers. Use caution when working with unmanaged memory.
+- Methods generally follow the behavior and exception handling of their underlying Raylib-cs APIs.
+- The library requires compatible Raylib-cs dependencies and native Raylib binaries.
+
+## 📄 License
+
+**CSharp_Script.Raylib Attribution License (Custom License)**
+
+CSharp_Script.Raylib is licensed under the custom CSharp_Script.Raylib Attribution License.
+
+You are free to:
+
+- Use the library in personal, open-source, and commercial projects.
+- Modify and adapt the source code.
+- Redistribute original or modified versions.
+- Sell copies or incorporate the library into commercial software.
+
+**Attribution is required.** You must clearly credit:
+
+**IT4 (@it4a) — Original Creator of CSharp_Script.Raylib**
+
+Attribution must be visible to end users, such as in your project's README, credits screen, About page, or documentation.
+
+This requirement also applies to modified and redistributed versions.
+
+See the [`LICENSE`](LICENSE) file for the complete license terms.
+
+**Note:** Raylib-cs and Raylib are separate third-party projects and remain subject to their own respective licenses.
+
+## find IT4 online hehe
+
+- YouTube: https://www.youtube.com/@it4a
+
+### If you want to suggest new features, bug fixes etc, here is the unlisted youtube link where you can suggest features, where then i'll read your suggestions, and then i'll try my best to add them: 
+-The link: https://www.youtube.com/shorts/9xqnMRSpwVA
+---
+
+**CSharp_Script.Raylib — Less boilerplate. More games.**
