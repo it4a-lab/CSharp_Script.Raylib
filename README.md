@@ -216,6 +216,15 @@ The library exposes Raylib-cs types directly, so you can use types from `Raylib_
 | `csRay.monitorHeight(monitor)` | Gets monitor height. |
 | `csRay.monitorRefreshRate(monitor)` | Gets monitor refresh rate. |
 
+### 📋 Clipboard
+
+| `csRay.clipboardText` | Gets the current clipboard text as a managed string. |
+| `csRay.clipboardTextPtr` | Gets the native clipboard text pointer as an `IntPtr`. |
+| `csRay.takeScreenshot(path)` | Saves a screenshot of the current window to a file. |
+| `csRay.isFileDropped` | Checks whether files have been dropped onto the window. |
+| `csRay.droppedFiles` | Gets the paths of files dropped onto the window. |
+| `csRay.clearDroppedFiles()` | Clears the dropped-file list. |
+
 **Window Configuration Flags**
 
 Use `setConfigFlags()` before calling `newWindow()` to configure the window at initialization.
@@ -305,6 +314,7 @@ Configuration flags can be combined using the bitwise OR operator (`|`).
 | `csRay.measureText(text, size)` | Measures text width. |
 | `csRay.measureTextEx(font, text, fontSize, spacing)` | Measures text using a custom font. |
 | `csRay.drawFPS(x, y)` | Draws the FPS counter. |
+| `csRay.loadFontEx(path, fontSize, codepoints, codepointCount)` | Loads a font with a custom size and optional custom character set. |
 
 ### 🎮 Input
 
@@ -470,14 +480,21 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 
 ### 🖼️ Textures & Sprites
 
+### 🖼️ Textures & Sprites
+
 | Method | Description |
 |---|---|
-| `csRay.loadTexture(path)` | Loads a texture. |
-| `csRay.unloadTexture(texture)` | Unloads a texture. |
+| `csRay.loadTexture(path)` | Loads a texture from a file. |
+| `csRay.loadTextureFromImage(image)` | Creates a GPU texture from an existing image. |
+| `csRay.unloadTexture(texture)` | Unloads a texture and frees its GPU memory. |
+| `csRay.unloadImage(image)` | Unloads an image and frees its memory. |
+| `csRay.genImageColor(width, height, color)` | Generates an image filled with a solid color. |
+| `csRay.updateTexture(texture, pixels)` | Updates the entire texture using pixel data. |
+| `csRay.updateTextureRect(texture, rec, pixels)` | Updates a specific rectangular region of a texture using pixel data. |
 | `csRay.textureWidth(texture)` | Gets texture width. |
 | `csRay.textureHeight(texture)` | Gets texture height. |
 | `csRay.drawTexture(texture, x, y, tint)` | Draws a texture. |
-| `csRay.drawTextureV(texture, position, tint)` | Draws a texture using a vector. |
+| `csRay.drawTextureV(texture, position, tint)` | Draws a texture using a vector position. |
 | `csRay.drawTextureEx(texture, position, rotation, scale, tint)` | Draws a transformed texture. |
 | `csRay.drawTextureRect(texture, source, position, tint)` | Draws a texture region. |
 | `csRay.drawTexturePro(...)` | Draws a texture with custom source, destination, origin, and rotation. |
@@ -494,6 +511,29 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 | `csRay.unloadRenderTexture(target)` | Unloads a render texture. |
 | `csRay.beginTextureMode(target)` | Begins rendering to a texture. |
 | `csRay.endTextureMode()` | Ends texture rendering. |
+
+### 🖼️ CPU Images
+
+Images can be loaded, generated, inspected, and modified before being uploaded to the GPU as textures.
+
+| Method | Description |
+|---|---|
+| `csRay.loadImage(path)` | Loads an image from a file into CPU memory. |
+| `csRay.unloadImage(image)` | Unloads an image and frees its memory. |
+| `csRay.genImageColor(width, height, color)` | Generates an image filled with a solid color. |
+| `csRay.genImageGradientV(width, height, top, bottom)` | Generates a vertical gradient image. |
+| `csRay.genImageGradientH(width, height, left, right)` | Generates a horizontal gradient image. |
+| `csRay.resizeImage(ref image, width, height)` | Resizes an image. |
+| `csRay.cropImage(ref image, crop)` | Crops an image to a specified rectangle. |
+| `csRay.flipImage(ref image)` | Flips an image vertically. |
+| `csRay.rotateImage(ref image, degrees)` | Rotates an image. |
+| `csRay.getImageColor(image, x, y)` | Gets the color of a pixel. |
+| `csRay.imageWidth(image)` | Gets image width. |
+| `csRay.imageHeight(image)` | Gets image height. |
+| `csRay.imageFormat(image)` | Gets the image pixel format. |
+| `csRay.imageToTexture(image)` | Creates a GPU texture from an image. |
+| `csRay.loadImageAnim(path, ref frames)` | Loads an animated image and retrieves its frame count. |
+| `csRay.loadImageAnimPtr(path, ref frames)` | Loads an animated image and returns an `IntPtr` to an allocated `Image` struct. |
 
 ### 🔊 Audio
 
@@ -550,6 +590,7 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 | `csRay.screenToWorld(position, camera)` | Converts screen coordinates to world coordinates. |
 | `csRay.worldToScreen(position, camera)` | Converts world coordinates to screen coordinates. |
 
+
 **3D Camera**
 
 | Method | Description |
@@ -562,6 +603,8 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 | `csRay.beginCamera3D(camera)` | Begins 3D camera mode. |
 | `csRay.endCamera3D()` | Ends 3D camera mode. |
 | `csRay.screenToWorldRay(position, camera)` | Creates a world-space ray from screen coordinates. |
+| `csRay.updateCamera(ref camera, mode)` | Updates a 3D camera using a built-in camera control mode. |
+| `csRay.updateCameraPro(ref camera, movement, rotation, zoom)` | Updates a 3D camera using custom movement, rotation, and zoom values. |   
 
 ### 💥 Collision Detection & Raycasting
 
@@ -624,6 +667,42 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 | `csRay.drawModelWires(model, position, scale, tint)` | Draws model wireframes. |
 | `csRay.modelBounds(model)` | Gets a model's bounding box. |
 
+### ✨ Shaders
+
+Shaders allow you to customize how objects and textures are rendered using GPU programs.
+
+| Method | Description |
+|---|---|
+| `csRay.loadShader(vertexPath, fragmentPath)` | Loads a shader from vertex and fragment shader files. |
+| `csRay.loadShaderFromMemory(vertexCode, fragmentCode)` | Loads a shader from shader source code in memory. |
+| `csRay.unloadShader(shader)` | Unloads a shader. |
+| `csRay.beginShader(shader)` | Begins drawing with a shader. |
+| `csRay.endShader()` | Ends shader drawing mode. |
+| `csRay.getShaderLocation(shader, name)` | Gets the location of a shader uniform. |
+| `csRay.setShaderValue(shader, location, value, type)` | Sets a shader uniform value. |
+| `csRay.setShaderValueV(shader, location, values, type, count)` | Sets multiple shader uniform values. |
+| `csRay.setShaderTexture(shader, location, texture)` | Sets a texture uniform for a shader. |
+
+**Example:**
+
+```csharp
+Shader shader = csRay.loadShader(
+    "shaders/basic.vs",
+    "shaders/basic.fs"
+);
+
+int colorLocation = csRay.getShaderLocation(shader, "tint");
+
+// Inside your drawing loop:
+csRay.beginShader(shader);
+
+csRay.drawCircle(400, 225, 80, csRay.white);
+
+csRay.endShader();
+
+// When finished:
+csRay.unloadShader(shader);
+
 ### ⏱️ Timing
 
 | Property | Description |
@@ -671,6 +750,14 @@ These properties return Raylib `Color` values and can be used directly in drawin
 - `monitorNamePtr()` and `keyNamePtr()` expose native pointers. Use caution when working with unmanaged memory.
 - Methods generally follow the behavior and exception handling of their underlying Raylib-cs APIs.
 - The library requires compatible Raylib-cs dependencies and native Raylib binaries.
+- `clipboardTextPtr` exposes a native pointer. Prefer `clipboardText` when you only need the clipboard contents as a managed string.
+- Dropped-file paths should be retrieved while the dropped-file data is valid.
+- Screenshots are saved to the path provided to `takeScreenshot()`.
+- Shaders are GPU resources and should be unloaded using `unloadShader()` when no longer needed.
+- Shader uniforms must use the correct data type expected by the shader.
+- Shader files must be accessible from the application's working directory when loaded using file paths.
+- `loadImageAnim()` returns an `Image` containing the animated image data. The `frames` argument receives the number of animation frames.
+- `loadImageAnimPtr()` allocates unmanaged memory for the returned `Image` struct. The caller must release that struct memory using `Marshal.FreeHGlobal()`. The image's pixel data must also be unloaded separately using `unloadImage()`.
 
 ## 📄 License
 
