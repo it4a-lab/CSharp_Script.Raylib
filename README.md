@@ -223,7 +223,8 @@ The library exposes Raylib-cs types directly, so you can use types from `Raylib_
 | `csRay.takeScreenshot(path)` | Saves a screenshot of the current window to a file. |
 | `csRay.isFileDropped` | Checks whether files have been dropped onto the window. |
 | `csRay.droppedFiles` | Gets the paths of files dropped onto the window. |
-| `csRay.clearDroppedFiles()` | Clears the dropped-file list. |
+| `csRay.droppedImageFiles()` | Gets the paths of dropped image files with supported extensions. |
+| `csRay.droppedAudioFiles()` | Gets the paths of dropped audio files with supported extensions. |
 
 **Window Configuration Flags**
 
@@ -268,6 +269,7 @@ Configuration flags can be combined using the bitwise OR operator (`|`).
 | Method | Description |
 |---|---|
 | `csRay.beginDrawing()` | Begins a drawing frame. |
+| `csRay.drawBillboardPro(camera, texture, source, position, up, size, origin, rotation, tint)` | Draws a billboard with custom texture region, orientation, size, origin, and rotation. |
 | `csRay.endDrawing()` | Ends a drawing frame. |
 | `csRay.clearBG(color)` | Clears the background. |
 | `csRay.drawPixel(x, y, color)` | Draws a pixel. |
@@ -480,11 +482,10 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 
 ### 🖼️ Textures & Sprites
 
-### 🖼️ Textures & Sprites
-
 | Method | Description |
 |---|---|
 | `csRay.loadTexture(path)` | Loads a texture from a file. |
+| `csRay.drawTexturePro(texture, source, destination, origin, rotation, tint)` | Draws a texture with a custom source region, destination rectangle, origin, rotation, and tint. |
 | `csRay.loadTextureFromImage(image)` | Creates a GPU texture from an existing image. |
 | `csRay.unloadTexture(texture)` | Unloads a texture and frees its GPU memory. |
 | `csRay.unloadImage(image)` | Unloads an image and frees its memory. |
@@ -497,7 +498,6 @@ if (csRay.isMouseReleased(csRay.mouseMiddle))
 | `csRay.drawTextureV(texture, position, tint)` | Draws a texture using a vector position. |
 | `csRay.drawTextureEx(texture, position, rotation, scale, tint)` | Draws a transformed texture. |
 | `csRay.drawTextureRect(texture, source, position, tint)` | Draws a texture region. |
-| `csRay.drawTexturePro(...)` | Draws a texture with custom source, destination, origin, and rotation. |
 | `csRay.drawSprite(...)` | Draws a transformed sprite. |
 | `csRay.drawTextureNPatch(...)` | Draws an N-patch texture. |
 | `csRay.setTextureFilter(texture, filter)` | Sets texture filtering. |
@@ -521,19 +521,46 @@ Images can be loaded, generated, inspected, and modified before being uploaded t
 | `csRay.loadImage(path)` | Loads an image from a file into CPU memory. |
 | `csRay.unloadImage(image)` | Unloads an image and frees its memory. |
 | `csRay.genImageColor(width, height, color)` | Generates an image filled with a solid color. |
-| `csRay.genImageGradientV(width, height, top, bottom)` | Generates a vertical gradient image. |
-| `csRay.genImageGradientH(width, height, left, right)` | Generates a horizontal gradient image. |
-| `csRay.resizeImage(ref image, width, height)` | Resizes an image. |
-| `csRay.cropImage(ref image, crop)` | Crops an image to a specified rectangle. |
-| `csRay.flipImage(ref image)` | Flips an image vertically. |
-| `csRay.rotateImage(ref image, degrees)` | Rotates an image. |
-| `csRay.getImageColor(image, x, y)` | Gets the color of a pixel. |
+| `csRay.genImageGradientLinear(width, height, direction, start, end)` | Generates an image with a linear color gradient in the specified direction. |
+| `csRay.genImageGradientRadial(width, height, density, inner, outer)` | Generates an image with a radial color gradient. |
+| `csRay.genImageGradientSquare(width, height, density, inner, outer)` | Generates an image with a square gradient. |
+| `csRay.genImageChecked(width, height, checksX, checksY, color1, color2)` | Generates a checkerboard image using two colors. |
+| `csRay.genImageWhiteNoise(width, height, factor)` | Generates an image containing white noise. |
+| `csRay.genImagePerlinNoise(width, height, offsetX, offsetY, scale)` | Generates an image containing Perlin noise. |
+| `csRay.genImageCellular(width, height, tileSize)` | Generates a cellular pattern image. |
 | `csRay.imageWidth(image)` | Gets image width. |
 | `csRay.imageHeight(image)` | Gets image height. |
 | `csRay.imageFormat(image)` | Gets the image pixel format. |
-| `csRay.imageToTexture(image)` | Creates a GPU texture from an image. |
 | `csRay.loadImageAnim(path, ref frames)` | Loads an animated image and retrieves its frame count. |
 | `csRay.loadImageAnimPtr(path, ref frames)` | Loads an animated image and returns an `IntPtr` to an allocated `Image` struct. |
+| `csRay.loadImageRaw(path, width, height, format, headerSize)` | Loads raw image data from a file using the specified dimensions, pixel format, and header size. |
+| `csRay.imageCopy(image)` | Creates a copy of an existing CPU image. |
+| `csRay.imageFromImage(image, area)` | Creates a new image from a specified rectangular region of another image. |
+| `csRay.isImageValid(image)` | Checks whether an image is valid. |
+| `csRay.exportImage(image, path)` | Exports an image to a file. |
+
+| `csRay.imageResize(ref image, width, height)` | Resizes an image using standard image resizing. |
+| `csRay.imageResizeNN(ref image, width, height)` | Resizes an image using nearest-neighbor interpolation. |
+| `csRay.imageCrop(ref image, area)` | Crops an image to a specified rectangular area. |
+| `csRay.imageFlipHorizontal(ref image)` | Flips an image horizontally. |
+| `csRay.imageFlipVertical(ref image)` | Flips an image vertically. |
+| `csRay.imageRotate(ref image, degrees)` | Rotates an image by the specified number of degrees. |
+| `csRay.imageRotateCW(ref image)` | Rotates an image 90 degrees clockwise. |
+| `csRay.imageRotateCCW(ref image)` | Rotates an image 90 degrees counterclockwise. |
+| `csRay.imageColorInvert(ref image)` | Inverts the colors of an image. |
+| `csRay.imageColorGrayscale(ref image)` | Converts an image to grayscale. |
+| `csRay.imageColorTint(ref image, tint)` | Applies a color tint to an image. |
+| `csRay.imageColorBrightness(ref image, brightness)` | Adjusts image brightness. |
+| `csRay.imageColorContrast(ref image, contrast)` | Adjusts image contrast. |
+| `csRay.imageColorReplace(ref image, original, replacement)` | Replaces a specified color with another color. |
+| `csRay.imageBlurGaussian(ref image, size)` | Applies Gaussian blur to an image. |
+| `csRay.imageClear(ref image, color)` | Clears an image using the specified background color. |
+| `csRay.imageDrawPixel(ref image, x, y, color)` | Draws a pixel directly onto a CPU image. |
+| `csRay.imageDrawLine(ref image, x1, y1, x2, y2, color)` | Draws a line directly onto a CPU image. |
+| `csRay.imageDrawRect(ref image, area, color)` | Draws a filled rectangle onto a CPU image. |
+| `csRay.imageDrawCircle(ref image, x, y, radius, color)` | Draws a filled circle onto a CPU image. |
+| `csRay.imageDraw(ref destination, source, sourceArea, destinationArea, tint)` | Draws one CPU image onto another using specified source and destination regions and a tint. |
+| `csRay.imagePixel(image, x, y)` | Gets the color of a specific pixel in an image. |
 
 ### 🔊 Audio
 
@@ -574,6 +601,27 @@ Images can be loaded, generated, inspected, and modified before being uploaded t
 | `csRay.musicTimePlayed(music)` | Gets elapsed playback time. |
 | `csRay.musicTimeLength(music)` | Gets total music duration. |
 
+**Audio Streams**
+
+Audio streams allow you to play and control audio data directly.
+
+| Method | Description |
+|---|---|
+| `csRay.loadAudioStream(sampleRate, sampleSize, channels)` | Creates an audio stream with the specified sample rate, sample size, and channel count. |
+| `csRay.isAudioStreamValid(stream)` | Checks whether an audio stream is valid. |
+| `csRay.unloadAudioStream(stream)` | Unloads an audio stream. |
+| `csRay.playAudioStream(stream)` | Starts audio stream playback. |
+| `csRay.pauseAudioStream(stream)` | Pauses audio stream playback. |
+| `csRay.resumeAudioStream(stream)` | Resumes audio stream playback. |
+| `csRay.stopAudioStream(stream)` | Stops audio stream playback. |
+| `csRay.isAudioStreamPlaying(stream)` | Checks whether an audio stream is playing. |
+| `csRay.isAudioStreamProcessed(stream)` | Checks whether an audio stream buffer has been processed and is ready for new data. |
+| `csRay.setAudioStreamVolume(stream, volume)` | Sets audio stream volume. |
+| `csRay.setAudioStreamPitch(stream, pitch)` | Changes audio stream pitch. |
+| `csRay.setAudioStreamPan(stream, pan)` | Changes audio stream panning. |
+| `csRay.setAudioStreamBufferSizeDefault(size)` | Sets the default audio stream buffer size. |
+| `csRay.updateAudioStream(stream, data, frameCount)` | Updates an audio stream with new audio data. |
+
 ### 📷 Cameras
 
 **2D Camera**
@@ -605,6 +653,36 @@ Images can be loaded, generated, inspected, and modified before being uploaded t
 | `csRay.screenToWorldRay(position, camera)` | Creates a world-space ray from screen coordinates. |
 | `csRay.updateCamera(ref camera, mode)` | Updates a 3D camera using a built-in camera control mode. |
 | `csRay.updateCameraPro(ref camera, movement, rotation, zoom)` | Updates a 3D camera using custom movement, rotation, and zoom values. |   
+| `csRay.cameraForward(ref camera)` | Gets the camera's forward direction vector. |
+| `csRay.cameraUp(ref camera)` | Gets the camera's up direction vector. |
+| `csRay.cameraRight(ref camera)` | Gets the camera's right direction vector. |
+| `csRay.cameraMoveForward(ref camera, distance, worldPlane)` | Moves the camera forward by the specified distance. |
+| `csRay.cameraMoveRight(ref camera, distance, worldPlane)` | Moves the camera right by the specified distance. |
+| `csRay.cameraMoveUp(ref camera, distance)` | Moves the camera upward by the specified distance. |
+| `csRay.cameraMoveToTarget(ref camera, delta)` | Moves the camera closer to or farther from its target. |
+| `csRay.cameraYaw(ref camera, angle, aroundTarget)` | Rotates the camera horizontally around its vertical axis. |
+| `csRay.cameraPitch(ref camera, angle, lockView, aroundTarget, rotateUp)` | Rotates the camera vertically with configurable view locking and target behavior. |
+| `csRay.cameraRoll(ref camera, angle)` | Rotates the camera around its forward axis. |
+
+### 🔺 3D Mesh Generation
+
+| Method | Description |
+|---|---|
+| `csRay.genMeshCube(width, height, length)` | Generates a cube mesh. |
+| `csRay.genMeshSphere(radius, rings, slices)` | Generates a sphere mesh. |
+| `csRay.genMeshPlane(width, length, resX, resZ)` | Generates a plane mesh with configurable resolution. |
+| `csRay.genMeshCylinder(radius, height, slices)` | Generates a cylinder mesh. |
+| `csRay.genMeshTorus(radius, size, radSeg, sides)` | Generates a torus mesh. |
+| `csRay.genMeshKnot(radius, size, radSeg, sides)` | Generates a knot mesh. |
+| `csRay.unloadMesh(mesh)` | Unloads a mesh and frees its resources. |
+
+### 🎭 3D Materials
+
+| Method | Description |
+|---|---|
+| `csRay.loadMaterialDefault()` | Loads the default Raylib material. |
+| `csRay.unloadMaterial(material)` | Unloads a material and frees its resources. |
+| `csRay.drawMesh(mesh, material, transform)` | Draws a mesh using the specified material and transformation matrix. |
 
 ### 💥 Collision Detection & Raycasting
 
@@ -679,9 +757,15 @@ Shaders allow you to customize how objects and textures are rendered using GPU p
 | `csRay.beginShader(shader)` | Begins drawing with a shader. |
 | `csRay.endShader()` | Ends shader drawing mode. |
 | `csRay.getShaderLocation(shader, name)` | Gets the location of a shader uniform. |
-| `csRay.setShaderValue(shader, location, value, type)` | Sets a shader uniform value. |
-| `csRay.setShaderValueV(shader, location, values, type, count)` | Sets multiple shader uniform values. |
 | `csRay.setShaderTexture(shader, location, texture)` | Sets a texture uniform for a shader. |
+| `csRay.loadShader(fragmentPath)` | Loads a shader from a fragment shader file using the default vertex shader. |
+| `csRay.shaderAttributeLocation(shader, name)` | Gets the location of a shader attribute by name. |
+| `csRay.setShaderFloat(shader, location, value)` | Sets a float uniform value in a shader. |
+| `csRay.setShaderInt(shader, location, value)` | Sets an integer uniform value in a shader. |
+| `csRay.setShaderVector2(shader, location, value)` | Sets a Vector2 uniform value in a shader. |
+| `csRay.setShaderVector3(shader, location, value)` | Sets a Vector3 uniform value in a shader. |
+| `csRay.setShaderVector4(shader, location, value)` | Sets a Vector4 uniform value in a shader. |
+| `csRay.setShaderColor(shader, location, value)` | Sets a color uniform value in a shader. |
 
 **Example:**
 
@@ -702,6 +786,14 @@ csRay.endShader();
 
 // When finished:
 csRay.unloadShader(shader);
+
+### 📸 Screenshots & Screen Capture
+
+| Method | Description |
+|---|---|
+| `csRay.takeScreenshot(path)` | Saves a screenshot of the current window to a file. |
+| `csRay.captureScreen()` | Captures the current screen and returns it as a CPU Image. |
+| `csRay.captureTexture(texture)` | Captures a GPU texture and returns it as a CPU Image. |
 
 ### ⏱️ Timing
 
@@ -734,6 +826,56 @@ The following built-in colors are available:
 
 These properties return Raylib `Color` values and can be used directly in drawing methods.
 
+### 🎞️ 2D Animation
+
+CSharp_Script.Raylib includes a custom `Animation2D` struct for managing frame-based 2D sprite animations.
+
+| Member | Description |
+|---|---|
+| `Animation2D(frames, frameTime, loop)` | Creates an animation using an array of source rectangles, a frame duration, and an optional looping setting. |
+| `Frames` | Gets or sets the animation's source rectangle frames. |
+| `FrameTime` | Gets or sets the duration of each animation frame in seconds. |
+| `Timer` | Tracks elapsed time for the current animation frame. |
+| `CurrentFrame` | Gets or sets the current animation frame index. |
+| `Loop` | Determines whether the animation repeats after reaching its final frame. |
+| `Finished` | Indicates whether a non-looping animation has finished. |
+| `Update(delta)` | Updates animation timing and advances frames using the supplied delta time. |
+| `Current` | Gets the source rectangle of the current animation frame. |
+
+**Example:**
+
+```csharp
+Texture2D texture = loadTexture("player.png");
+
+Rectangle[] frames =
+{
+    rect(0, 0, 32, 32),
+    rect(32, 0, 32, 32),
+    rect(64, 0, 32, 32),
+    rect(96, 0, 32, 32)
+};
+
+Animation2D animation = new Animation2D(frames, 0.12f);
+
+while (!shouldClose)
+{
+    animation.Update(deltaTime);
+
+    beginDrawing();
+    clearBG(black);
+
+    drawTextureRect(
+        texture,
+        animation.Current,
+        vec2(200, 200),
+        white
+    );
+
+    endDrawing();
+}
+
+unloadTexture(texture);
+
 ## ⚠️ Notes & Behavior
 
 - CSharp_Script.Raylib is a wrapper around Raylib-cs, not a replacement for Raylib itself.
@@ -758,6 +900,19 @@ These properties return Raylib `Color` values and can be used directly in drawin
 - Shader files must be accessible from the application's working directory when loaded using file paths.
 - `loadImageAnim()` returns an `Image` containing the animated image data. The `frames` argument receives the number of animation frames.
 - `loadImageAnimPtr()` allocates unmanaged memory for the returned `Image` struct. The caller must release that struct memory using `Marshal.FreeHGlobal()`. The image's pixel data must also be unloaded separately using `unloadImage()`.
+- `Animation2D` is a custom animation utility included in the framework. Its `Update()` method should be called regularly, usually once per frame.
+- `Animation2D.FrameTime` represents the duration of each frame in seconds.
+- `Animation2D.Current` returns the source rectangle for the current animation frame.
+- CPU image editing methods generally modify the supplied `Image` through a `ref` parameter.
+- GPU texture methods operate on `Texture2D` resources, while CPU image methods operate on `Image` resources.
+- `captureScreen()` captures the current screen into a CPU image and should be called after drawing has been completed.
+- `captureTexture()` converts a GPU texture into a CPU image.
+- Audio stream updates should provide valid audio sample data and the appropriate frame count.
+- `updateAudioStream()` uses an unsafe pointer to audio data and requires an unsafe context when called from C#.
+- `drawMesh()` requires a valid mesh, material, and transformation matrix.
+- Meshes and materials should be unloaded when they are no longer needed.
+- `shaderLocation()` retrieves uniform locations, while `shaderAttributeLocation()` retrieves vertex attribute locations.
+- Typed shader methods such as `setShaderFloat()`, `setShaderVector3()`, and `setShaderColor()` simplify setting individual shader uniforms.
 
 ## 📄 License
 
